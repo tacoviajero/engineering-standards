@@ -65,6 +65,16 @@ Aplica las siguientes reglas:
 7. No conviertas una advertencia no relacionada en una nueva tarea.
 8. No ejecutes procesos indefinidos de análisis, reparación y nueva validación.
 
+### Cambios exclusivamente visuales y publicación de código
+
+- Clasifica por el comportamiento realmente modificado, no por la importancia del módulo. Cambiar CSS, distribución o presentación de una pantalla crítica sin alterar su lógica no convierte la tarea en una intervención funcional de alto riesgo.
+- Para un cambio exclusivamente visual, basta renderizar la vista afectada, obtener la aprobación visual del responsable y realizar las comprobaciones técnicas mínimas pertinentes. No repetir pruebas de reglas de negocio, regresiones funcionales ni suites existentes si la lógica y sus contratos no cambiaron.
+- Si el marcado o los enlaces de eventos cambian un contrato funcional (formulario, evento, datos enviados o navegación), comprobar únicamente esa interacción afectada. La mera reorganización del marcado no justifica repetir recorridos completos.
+- Una aprobación válida cierra la validación correspondiente. Los agentes posteriores reutilizan la evidencia; no vuelven a ejecutar pruebas salvo que un cambio relevante la invalide, exista un fallo concreto o un control obligatorio de CI lo exija.
+- Una solicitud de commit, push o publicación de código en GitHub autoriza únicamente esas operaciones y la comprobación mínima de sincronización. No autoriza incrementar versiones comerciales, preparar releases, crear etiquetas, modificar sus metadatos, empaquetar ni desplegar. Cada uno requiere autorización explícita.
+- Utilizar operaciones ordinarias y directas de Git. No añadir auditorías, scripts de comprobación exhaustivos ni operaciones de bajo nivel cuando los comandos habituales sean suficientes. Si hay cambios ajenos, excluirlos sin descartarlos; informar de conflictos reales.
+- Respetar una instrucción de detener pruebas o limitar el alcance. Si un requisito obligatorio superior impide cerrar, informar del bloqueo sin ampliar unilateralmente el trabajo.
+
 ### Limpieza obligatoria de recursos temporales
 
 Toda prueba automatizada que cree recursos temporales debe **registrarlos y limpiarlos al finalizar, tanto si pasa como si falla, se interrumpe o lanza una excepción**. Esto incluye bases y esquemas de datos, tablas, archivos, directorios, procesos, contenedores, puertos reservados y servicios de prueba.
