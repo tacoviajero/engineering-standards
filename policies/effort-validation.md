@@ -139,6 +139,13 @@ No consideres como evidencia suficiente una afirmación no verificable de otro a
 
 Evita duplicar trabajo entre sesiones cuando el estado existente permita continuar con seguridad.
 
+### Separación de commit y publicación
+
+- GESTIÓN define y autoriza el alcance, y aprueba el resultado antes de su publicación.
+- DESARROLLO implementa, selecciona exclusivamente los archivos de la intervención y realiza el commit local al finalizar. La autorización de desarrollo incluye ese commit salvo instrucción expresa en contrario. Informa el hash y el alcance; no hace push.
+- VERSIONADO recibe los commits autorizados, comprueba únicamente rama, alcance de commits y sincronización con el remoto mediante operaciones ordinarias de Git, y ejecuta el push. No reconstruye el staging, revisa archivo por archivo ni repite validaciones ya realizadas. Si hay divergencias, commits ajenos o conflictos, se detiene e informa.
+- Versiones, etiquetas, releases y despliegues conservan sus autorizaciones independientes. DESPLIEGUE instala únicamente la versión autorizada.
+
 ## 7. Comunicación
 
 No solicites autorización para cada operación rutinaria comprendida dentro del alcance aprobado.
