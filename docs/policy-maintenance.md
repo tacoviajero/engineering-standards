@@ -2,7 +2,13 @@
 
 ## Fuente canónica y alcance
 
-La política obligatoria se mantiene **una sola vez** en [`policies/effort-validation.md`](../policies/effort-validation.md), en la rama `main` de este repositorio.
+Las políticas obligatorias se mantienen **una sola vez** en la rama main de este repositorio:
+
+- [Esfuerzo y validación proporcional](../policies/effort-validation.md): todos los proyectos.
+- [Gobernanza](../policies/project-governance.md): todos los proyectos.
+- [Interfaces responsive](../policies/ui-responsive.md): proyectos con interfaz gráfica.
+
+La [guía de configuración](project-setup.md) se aplica a altas y reconciliaciones.
 
 Los cinco repositorios consumidores son:
 
@@ -12,9 +18,29 @@ Los cinco repositorios consumidores son:
 - `tacoviajero/taco-viajero`
 - `tacoviajero/360tours-studio`
 
-Cada proyecto conserva `AGENTS.md` para sus instrucciones operativas, `PROJECT.md` para el estado y `docs/validation.md` para las comprobaciones propias de su arquitectura. **No copiar íntegramente la política global en los proyectos**: enlazarla y mantener sólo las obligaciones esenciales necesarias cuando el agente no pueda consultarla.
+Cada proyecto conserva cinco documentos: AGENTS.md, PROJECT.md, docs/validation.md, docs/DECISIONS.md y docs/BACKLOG.md. **No copiar íntegramente las políticas globales**: enlazarlas y mantener las obligaciones esenciales necesarias cuando el agente no pueda consultarlas.
 
-Una referencia desde `AGENTS.md` a una URL **no significa que Codex la descargue automáticamente**. Al iniciar una tarea, el agente debe aplicar las reglas disponibles en su contexto y, cuando la política canónica sea accesible, consultar su versión actual. Si no es accesible y la regla requerida no está disponible localmente, debe informar la limitación en lugar de suponer contenido.
+Una referencia desde AGENTS.md a una URL no significa que ChatGPT o Codex la descarguen automáticamente. Es obligatorio consultar los documentos y políticas vigentes conforme a la sección 1 de gobernanza antes de actuar; informar limitaciones de acceso y detener la parte afectada si falta una regla o referencia imprescindible.
+
+## Versionado de Engineering Standards
+
+[VERSION](../VERSION) contiene una sola línea X.Y.Z para todo el conjunto. Las políticas carecen de numeración independiente. La primera versión oficial es 1.0.0. En una rama de propuesta, el número identifica la versión candidata hasta que el propietario apruebe el resultado y se integre en `main`.
+
+| Componente | Cuándo cambiarlo | Ejemplo desde 1.2.3 |
+| --- | --- | --- |
+| X | Cambio generacional que sustituye el modelo de trabajo o exige reorganizar los proyectos. | 2.0.0 |
+| Y | Ampliación relevante que conserva el modelo, como una nueva política común. | 1.3.0 |
+| Z | Corrección menor o aclaración que mantiene el alcance de las obligaciones. | 1.2.4 |
+
+Evaluar los cambios acumulados desde la última versión oficial. Incrementar el componente de mayor impacto y reiniciar a cero los que estén a su derecha. Varios commits pueden formar una versión. Conservar las entradas anteriores del [historial](../CHANGELOG.md).
+
+El chat único de Engineering Standards consulta en GitHub README, este documento, VERSION, CHANGELOG y las políticas afectadas. Compara la propuesta con `main`, justifica el número y actualiza VERSION y CHANGELOG.md en la misma propuesta de versión. Antes de integrar, comprobar que el número coincide con la entrada más reciente, revisar el diff, los enlaces y el impacto por consumidor. La aprobación de la integración no autoriza etiquetas ni releases.
+
+## Registro de adopción
+
+Cada consumidor registra en `PROJECT.md` una línea con la versión efectivamente adoptada y un enlace al commit de Engineering Standards en `main` que la publicó. Por ejemplo, el texto del enlace para la primera versión será **Engineering Standards adoptado — 1.0.0**. Mantener este dato separado de la versión comercial.
+
+Comparar el registro con VERSION en `main` y revisar las entradas posteriores del historial. Si falta evidencia, indicar «adopción pendiente de verificar». Si la actualización es parcial, conservar la última versión comprobada y registrar las diferencias en `docs/BACKLOG.md`. Consultar siempre las políticas vigentes y señalar conflictos antes de actuar. Actualizar el registro al completar la revisión y los ajustes aplicables, sin exigir una PR exclusiva por cada errata.
 
 ## Procedimiento para actualizar la política
 
@@ -22,7 +48,7 @@ Una referencia desde `AGENTS.md` a una URL **no significa que Codex la descargue
 2. Revisar el cambio respecto de la política anterior. Si es editorial y no modifica el significado de las instrucciones locales, **no abrir cinco PR por costumbre**.
 3. Si cambia una obligación resumida en `AGENTS.md`, preparar sólo las PR puntuales necesarias en los proyectos afectados; preservar todas sus reglas específicas. No hacer merges en repositorios consumidores sin aprobación.
 4. Si el cambio exige nuevos comandos de prueba o criterios técnicos, actualizar sólo los `docs/validation.md` de los proyectos relevantes.
-5. Verificar que la política canónica y los enlaces siguen accesibles y que no hay contradicciones materiales. Registrar qué repositorios requieren actualización y cuáles no.
+5. Verificar que las políticas canónicas y los enlaces siguen accesibles y que no hay contradicciones materiales. Registrar qué repositorios requieren actualización y cuáles no. La adopción de una política nueva no autoriza modificar funcionalidades.
 6. No asumir que un workspace local se sincronizó tras un merge remoto. Auditarlo aparte sin sobrescribir cambios locales.
 
 Este procedimiento evita mantener cinco copias completas. **No es sincronización automática de código**: las instrucciones locales de respaldo siguen requiriendo revisión cuando cambia su significado.
@@ -43,4 +69,4 @@ Si hay cambios locales, se deben preservar y reconciliar en el chat de control d
 
 ## Criterio de cierre
 
-Un proyecto tiene el estándar **publicado** cuando sus tres documentos existen en `main` y `AGENTS.md` remite al documento canónico con instrucciones operativas suficientes. Tiene el estándar **disponible localmente** sólo cuando el workspace que usará Codex fue verificado por separado. El cumplimiento durante una tarea real requiere evidencia de ejecución; no se infiere de un enlace.
+Un proyecto tiene el estándar **publicado** cuando sus cinco documentos existen en main, PROJECT.md identifica la versión adoptada y AGENTS.md remite a las políticas canónicas aplicables con instrucciones operativas suficientes. Tiene el estándar **disponible localmente** sólo cuando el workspace que usará Codex fue verificado por separado. El cumplimiento durante una tarea real requiere evidencia de ejecución; no se infiere de un enlace.
