@@ -28,4 +28,4 @@ La configuración no busca corregir todos los defectos, implementar funcionalida
 
 ## Adopción en repositorios existentes
 
-Seguir [mantenimiento de estándares](policy-maintenance.md). Revisar individualmente qué obligaciones y documentos faltan; no abrir cinco intervenciones idénticas por rutina. Preservar las funciones y particularidades existentes. La adopción documental no autoriza rediseños, refactorizaciones ni despliegues.
+Seguir [mantenimiento de estándares](policy-maintenance.md). Revisar individualmente qué obligaciones y documentos faltan; no abrir cinco intervenciones idénticas por rutina. Registrar en PROJECT.md la versión de Engineering Standards adoptada y su referencia conforme al procedimiento de mantenimiento. Preservar las funciones y particularidades existentes. La adopción documental no autoriza rediseños, refactorizaciones ni despliegues.

@@ -2,6 +2,10 @@
 
 Estándares compartidos de ingeniería para los proyectos de software de TacoViajero.
 
+[Versión del conjunto](VERSION) · [Historial de cambios](CHANGELOG.md)
+
+Engineering Standards es un proyecto documental. Un único chat de ChatGPT gestiona, desarrolla, mantiene y versiona el estándar. El modelo de cuatro chats y los cinco documentos locales corresponden a los productos consumidores.
+
 ## Políticas globales vigentes
 
 - [Esfuerzo y validación proporcional](policies/effort-validation.md): riesgo, comprobaciones, recursos y cierre.

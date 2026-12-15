@@ -16,7 +16,9 @@ Las decisiones explícitas del propietario prevalecen sobre instrucciones operat
 
 ## 2. Organización de los chats
 
-Modelo estándar: cuatro chats operativos y un propietario humano. Los nombres reales del proyecto y de los chats se registran en las instrucciones locales. No se presupone acceso, memoria compartida ni comunicación automática entre ChatGPT y Codex.
+Modelo estándar para los productos consumidores: cuatro chats operativos y un propietario humano. Los nombres reales del proyecto y de los chats se registran en las instrucciones locales. No se presupone acceso, memoria compartida ni comunicación automática entre ChatGPT y Codex.
+
+Engineering Standards se mantiene en un único chat de ChatGPT según su [procedimiento documental](../docs/policy-maintenance.md). Conserva la aprobación del propietario para integrar en main.
 
 ### PROPIETARIO
 
@@ -83,7 +85,7 @@ Cada repositorio de producto mantiene:
 | Documento | Responsabilidad |
 | --- | --- |
 | AGENTS.md | Instrucciones operativas y referencias globales aplicables. |
-| PROJECT.md | Producto, arquitectura, configuración y estado vigente. |
+| PROJECT.md | Producto, arquitectura, configuración, estado vigente y versión adoptada de Engineering Standards. |
 | docs/validation.md | Procedimientos, comandos y criterios técnicos de validación. |
 | docs/DECISIONS.md | Registro de decisiones relevantes. |
 | docs/BACKLOG.md | Trabajo pendiente, aplazado, cerrado o descartado. |

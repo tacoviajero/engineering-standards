@@ -22,6 +22,26 @@ Cada proyecto conserva cinco documentos: AGENTS.md, PROJECT.md, docs/validation.
 
 Una referencia desde AGENTS.md a una URL no significa que ChatGPT o Codex la descarguen automáticamente. Es obligatorio consultar los documentos y políticas vigentes conforme a la sección 1 de gobernanza antes de actuar; informar limitaciones de acceso y detener la parte afectada si falta una regla o referencia imprescindible.
 
+## Versionado de Engineering Standards
+
+[VERSION](../VERSION) contiene una sola línea X.Y.Z para todo el conjunto. Las políticas carecen de numeración independiente. La primera versión oficial es 1.0.0. En una rama de propuesta, el número identifica la versión candidata hasta que el propietario apruebe el resultado y se integre en `main`.
+
+| Componente | Cuándo cambiarlo | Ejemplo desde 1.2.3 |
+| --- | --- | --- |
+| X | Cambio generacional que sustituye el modelo de trabajo o exige reorganizar los proyectos. | 2.0.0 |
+| Y | Ampliación relevante que conserva el modelo, como una nueva política común. | 1.3.0 |
+| Z | Corrección menor o aclaración que mantiene el alcance de las obligaciones. | 1.2.4 |
+
+Evaluar los cambios acumulados desde la última versión oficial. Incrementar el componente de mayor impacto y reiniciar a cero los que estén a su derecha. Varios commits pueden formar una versión. Conservar las entradas anteriores del [historial](../CHANGELOG.md).
+
+El chat único de Engineering Standards consulta en GitHub README, este documento, VERSION, CHANGELOG y las políticas afectadas. Compara la propuesta con `main`, justifica el número y actualiza VERSION y CHANGELOG.md en la misma propuesta de versión. Antes de integrar, comprobar que el número coincide con la entrada más reciente, revisar el diff, los enlaces y el impacto por consumidor. La aprobación de la integración no autoriza etiquetas ni releases.
+
+## Registro de adopción
+
+Cada consumidor registra en `PROJECT.md` una línea con la versión efectivamente adoptada y un enlace al commit de Engineering Standards en `main` que la publicó. Por ejemplo, el texto del enlace para la primera versión será **Engineering Standards adoptado — 1.0.0**. Mantener este dato separado de la versión comercial.
+
+Comparar el registro con VERSION en `main` y revisar las entradas posteriores del historial. Si falta evidencia, indicar «adopción pendiente de verificar». Si la actualización es parcial, conservar la última versión comprobada y registrar las diferencias en `docs/BACKLOG.md`. Consultar siempre las políticas vigentes y señalar conflictos antes de actuar. Actualizar el registro al completar la revisión y los ajustes aplicables, sin exigir una PR exclusiva por cada errata.
+
 ## Procedimiento para actualizar la política
 
 1. Proponer el cambio en una PR de **este repositorio**. Distinguir una aclaración editorial de una modificación de obligaciones.
@@ -49,4 +69,4 @@ Si hay cambios locales, se deben preservar y reconciliar en el chat de control d
 
 ## Criterio de cierre
 
-Un proyecto tiene el estándar **publicado** cuando sus cinco documentos existen en main y AGENTS.md remite a las políticas canónicas aplicables con instrucciones operativas suficientes. Tiene el estándar **disponible localmente** sólo cuando el workspace que usará Codex fue verificado por separado. El cumplimiento durante una tarea real requiere evidencia de ejecución; no se infiere de un enlace.
+Un proyecto tiene el estándar **publicado** cuando sus cinco documentos existen en main, PROJECT.md identifica la versión adoptada y AGENTS.md remite a las políticas canónicas aplicables con instrucciones operativas suficientes. Tiene el estándar **disponible localmente** sólo cuando el workspace que usará Codex fue verificado por separado. El cumplimiento durante una tarea real requiere evidencia de ejecución; no se infiere de un enlace.
