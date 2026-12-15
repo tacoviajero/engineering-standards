@@ -67,6 +67,8 @@ Aplica las siguientes reglas:
 
 ### Cambios exclusivamente visuales y publicación de código
 
+Aplicar [la política de interfaces y diseño responsive](ui-responsive.md) y los formatos propios del producto. Las referencias dimensionales no obligan a revisar todas las pantallas en cada intervención.
+
 - Clasifica por el comportamiento realmente modificado, no por la importancia del módulo. Cambiar CSS, distribución o presentación de una pantalla crítica sin alterar su lógica no convierte la tarea en una intervención funcional de alto riesgo.
 - Para un cambio exclusivamente visual, basta renderizar la vista afectada, obtener la aprobación visual del responsable y realizar las comprobaciones técnicas mínimas pertinentes. No repetir pruebas de reglas de negocio, regresiones funcionales ni suites existentes si la lógica y sus contratos no cambiaron.
 - Si el marcado o los enlaces de eventos cambian un contrato funcional (formulario, evento, datos enviados o navegación), comprobar únicamente esa interacción afectada. La mera reorganización del marcado no justifica repetir recorridos completos.
@@ -91,20 +93,11 @@ Las verificaciones obligatorias del repositorio o de CI deben respetarse. Si res
 
 ## 4. Límites de autonomía
 
-Puedes corregir errores directamente relacionados con la tarea aprobada.
+La capacidad de corregir código y ampliar verificaciones depende del rol y alcance autorizado conforme a [gobernanza](project-governance.md).
 
-Si una comprobación falla:
+Si una comprobación falla, identificar la causa probable y su relación con los cambios. EJECUCIÓN reporta la discrepancia a GESTIÓN sin corregir ni ampliar unilateralmente las pruebas, salvo delegación expresa. GESTIÓN puede realizar una corrección focalizada dentro del alcance aprobado y prescribe únicamente las comprobaciones invalidadas. VERSIONADO y DESPLIEGUE no modifican funcionalidades.
 
-1. Identifica la causa probable.
-2. Determina si el fallo se relaciona con tus cambios.
-3. Realiza una corrección focalizada cuando corresponda.
-4. Repite únicamente las comprobaciones invalidadas por esa corrección.
-
-Después de dos intentos fallidos de corregir el mismo problema, detente y presenta el diagnóstico antes de continuar.
-
-Si descubres un problema ajeno a la tarea, regístralo y repórtalo. No lo soluciones automáticamente.
-
-Si una tarea aparentemente pequeña requiere una refactorización amplia, nuevas dependencias importantes o cambios arquitectónicos, solicita autorización antes de ampliar el alcance.
+Después de dos intentos fallidos de corregir el mismo problema, detenerse y presentar diagnóstico antes de continuar. Si aparece un problema ajeno, registrarlo y reportarlo sin solucionarlo automáticamente. Una refactorización amplia, dependencias importantes o cambios arquitectónicos fuera del alcance requieren autorización.
 
 ## 5. Condiciones de detención
 
@@ -139,12 +132,9 @@ No consideres como evidencia suficiente una afirmación no verificable de otro a
 
 Evita duplicar trabajo entre sesiones cuando el estado existente permita continuar con seguridad.
 
-### Separación de commit y publicación
+### Distribución de responsabilidades, commit y publicación
 
-- GESTIÓN define y autoriza el alcance, y aprueba el resultado antes de su publicación.
-- DESARROLLO implementa, selecciona exclusivamente los archivos de la intervención y realiza el commit local al finalizar. La autorización de desarrollo incluye ese commit salvo instrucción expresa en contrario. Informa el hash y el alcance; no hace push.
-- VERSIONADO recibe los commits autorizados, comprueba únicamente rama, alcance de commits y sincronización con el remoto mediante operaciones ordinarias de Git, y ejecuta el push. No reconstruye el staging, revisa archivo por archivo ni repite validaciones ya realizadas. Si hay divergencias, commits ajenos o conflictos, se detiene e informa.
-- Versiones, etiquetas, releases y despliegues conservan sus autorizaciones independientes. DESPLIEGUE instala únicamente la versión autorizada.
+Aplicar [la política de gobernanza](project-governance.md): cuatro chats, alcance autorizado, integración aprobada y autorizaciones independientes. Consultar las fuentes vigentes antes de actuar y distinguir evidencia estática de ejecución real. No reconstruir staging ni repetir comprobaciones válidas por rutina. Ante divergencias, cambios ajenos o conflictos que impidan una operación segura, detenerse e informar.
 
 ## 7. Comunicación
 

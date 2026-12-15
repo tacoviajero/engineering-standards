@@ -1,0 +1,115 @@
+# Política obligatoria de gobernanza de proyectos
+
+## 1. Autoridad y consulta de fuentes vigentes
+
+El propietario humano define necesidades, prioridades, alcance y autorizaciones. Los agentes trabajan sobre una referencia de código identificada, dentro del alcance aprobado. Una solicitud de opinión, análisis, diagnóstico, auditoría o planificación no autoriza implementar.
+
+Las decisiones explícitas del propietario prevalecen sobre instrucciones operativas anteriores, sin dispensar controles obligatorios de seguridad, validación, CI y entrega. Informar contradicciones materiales antes de intervenir en la parte afectada.
+
+**Consultar la documentación es una obligación operativa de ChatGPT y Codex, no una tarea opcional ni una responsabilidad del propietario.**
+
+- Al iniciar un chat de trabajo, al recibir un handoff o antes de actuar sobre una nueva tarea, identificar el repositorio, la rama o commit aplicable y consultar la versión vigente de AGENTS.md, PROJECT.md, docs/validation.md, docs/DECISIONS.md y docs/BACKLOG.md, así como las políticas globales aplicables. Leer las secciones pertinentes de instalación y entrega cuando proceda. No repetir lecturas sin valor si la misma revisión ya está verificada y disponible en el contexto; comprobar que sigue vigente.
+- GESTIÓN consulta GitHub; los agentes con acceso local comprueban su workspace y la referencia remota pertinente. Si trabajan sobre una propuesta, distinguir sus documentos y código de la base aprobada.
+- Consultar las fuentes antes de proponer cambios, declarar tareas pendientes, editar o emitir handoffs. No sustituir la lectura por memoria de conversaciones, un enlace, una lista de archivos o una afirmación de otro agente.
+- Si una fuente obligatoria falta o no es accesible, identificarla y declarar la limitación. Aplicar las instrucciones locales disponibles sin inventar las ausentes; detener la intervención afectada cuando falte una regla, autorización o referencia necesaria. No afirmar cumplimiento de una política no consultada.
+- Los handoffs identifican la revisión de trabajo y las fuentes relevantes consultadas; basta una referencia breve. No convertir esta obligación en informes o auditorías repetitivos.
+
+## 2. Organización de los chats
+
+Modelo estándar: cuatro chats operativos y un propietario humano. Los nombres reales del proyecto y de los chats se registran en las instrucciones locales. No se presupone acceso, memoria compartida ni comunicación automática entre ChatGPT y Codex.
+
+### PROPIETARIO
+
+Define necesidades, prioridades y alcance; aprueba decisiones funcionales y cambios relevantes; autoriza publicación, integración, versionado y despliegue. Realiza o delega la aceptación visual y operativa. Decide cuándo iniciar, aplazar o cancelar intervenciones.
+
+### GESTIÓN Y DESARROLLO — ChatGPT
+
+Espacio principal con el propietario. Analiza, diagnostica, diseña e implementa cambios autorizados directamente en GitHub. Verifica por lectura y diff, define pruebas, analiza resultados, programa correcciones, mantiene decisiones y backlog, y prepara handoffs.
+
+Si una limitación técnica impide implementar directamente en GitHub, puede delegar una implementación local concreta a EJECUCIÓN, indicando alcance, comportamiento, archivos o componentes afectados y criterios de aceptación. La autoridad de diseño permanece en GESTIÓN. La delegación puede incluir un commit local; no autoriza por sí misma push, integración ni cambios adicionales.
+
+No afirmar haber ejecutado, renderizado o comprobado físicamente una aplicación si sólo se realizó verificación estática.
+
+### EJECUCIÓN — Codex
+
+Verifica el workspace, aplica los commits exactos autorizados, preserva cambios locales, prepara el entorno para revisión y realiza exclusivamente las comprobaciones prescritas. Reporta resultados, errores, discrepancias y bloqueos.
+
+No rediseña, corrige ni amplía pruebas unilateralmente. Si falta un control obligatorio, informa del bloqueo antes de continuar. Sólo implementa cuando recibe delegación expresa de GESTIÓN con alcance definido.
+
+### VERSIONADO — Codex
+
+Integra y publica únicamente resultados aprobados. Comprueba ramas, commits, alcance y sincronización mediante operaciones ordinarias de Git; preserva trabajo ajeno y reutiliza evidencia válida. Cuando se autoriza una versión comercial, propone y justifica la numeración según PROJECT.md, actualiza metadatos y registros correspondientes. Crea etiquetas y retira ramas temporales sólo con autorización. No reconstruye propuestas, modifica funcionalidades ni repite validaciones sin causa técnica concreta.
+
+### DESPLIEGUE — Codex
+
+Identifica la revisión realmente instalada y el destino autorizado. Prepara y verifica los paquetes, compilaciones o artefactos aplicables, dependencias y migraciones; establece respaldo, instalación, verificación y reversión. Ejecuta el despliegue sólo con acceso y autorización, o entrega instrucciones al propietario. No altera funcionalidades ni sustituye el destino autorizado.
+
+### Participación proporcional
+
+| Intervención | Flujo habitual |
+| --- | --- |
+| Análisis o conceptualización | GESTIÓN |
+| Documentación interna | GESTIÓN → VERSIONADO |
+| Cambio visual | GESTIÓN → EJECUCIÓN → aceptación visual → VERSIONADO |
+| Corrección funcional o nueva funcionalidad | GESTIÓN → EJECUCIÓN → VERSIONADO |
+| Entrega a producción | GESTIÓN → EJECUCIÓN → VERSIONADO → DESPLIEGUE |
+
+Omitir actividades innecesarias y reutilizar evidencia válida. No omitir controles obligatorios. Se permiten chats especializados de investigación, arquitectura, diagnóstico o conceptualización; sus conclusiones regresan a GESTIÓN antes de convertirse en cambios de producto.
+
+## 3. Autorizaciones independientes
+
+Distinguir cuatro autorizaciones: publicar código en el remoto (incluidas ramas de propuesta), incrementar versión comercial, crear etiqueta comercial y desplegar. Ninguna implica las demás. Integrar en main requiere aprobación específica del resultado. Releases, empaquetado y modificación de metadatos se autorizan explícitamente cuando corresponda; no se deducen de una solicitud de commit o push.
+
+Las operaciones rutinarias dentro del alcance aprobado no requieren permisos individuales. Las instrucciones locales detallan capacidades y particularidades, sin eliminar controles obligatorios.
+
+## 4. Gestión del repositorio y preservación funcional
+
+- Consultar estado de Git y diferencias preexistentes antes de editar. Mantener main como rama principal estable; utilizar ramas feature/... para cambios nuevos no triviales.
+- Preservar trabajo ajeno. No sobrescribir, descartar o sincronizar a la fuerza para conseguir coincidencia artificial. Eliminar ramas obsoletas o reescribir historial compartido sólo con autorización específica.
+- No recuperar propuestas descartadas sin una nueva necesidad autorizada. Restaurar archivos desde el commit o etiqueta original y verificar diff vacío respecto de esa referencia, en vez de reconstruirlos manualmente.
+- Antes de proponer una función, verificar si ya existe en el código vigente. Los documentos históricos, conversaciones y ramas abandonadas son antecedentes, no instrucciones vigentes.
+- Si documentación y código discrepan, investigar. Cuando el comportamiento vigente sea el aprobado y la documentación esté obsoleta, corregir la documentación; no sustituir código nuevo por antiguo. Preservar funcionalidades y contratos aprobados en reorganizaciones y refactorizaciones, salvo cambio expresamente autorizado.
+- Nunca publicar credenciales, secretos, configuración sensible, respaldos, datos operativos ni artefactos privados de distribución. Sanitizar evidencia; las pruebas con escritura deben aislar los datos y limpiar recursos conforme a la política de validación.
+- Cambios destructivos, en datos, autenticación, seguridad, operaciones críticas o producción requieren plan de reversión proporcional al riesgo.
+
+## 5. Identificación de entornos
+
+Distinguir repositorio remoto, entorno de desarrollo, artefacto de distribución y producción realmente instalada. No asumir coincidencia por compartir número de versión. Identificar commits, versiones, paquetes y condiciones de ejecución cuando sean relevantes. Preparar entregas desde la base instalada hasta la revisión autorizada; para compilaciones completas, identificar igualmente origen y destino. Si no existe producción, indicar que no aplica; si no se conoce la revisión instalada, no afirmar equivalencia.
+
+## 6. Documentación obligatoria
+
+Cada repositorio de producto mantiene:
+
+| Documento | Responsabilidad |
+| --- | --- |
+| AGENTS.md | Instrucciones operativas y referencias globales aplicables. |
+| PROJECT.md | Producto, arquitectura, configuración y estado vigente. |
+| docs/validation.md | Procedimientos, comandos y criterios técnicos de validación. |
+| docs/DECISIONS.md | Registro de decisiones relevantes. |
+| docs/BACKLOG.md | Trabajo pendiente, aplazado, cerrado o descartado. |
+
+Mantener las políticas globales en Engineering Standards; no duplicarlas íntegramente. Documentar particularidades del producto.
+
+### Decisiones
+
+Registrar decisiones relevantes sobre arquitectura, seguridad, comportamiento funcional, diseño, operación y metodología. Incluir identificador, fecha, estado, decisión, motivo, alternativas descartadas y referencias cuando corresponda. No inventar antecedentes históricos: declarar lo desconocido. Conservar decisiones sustituidas e identificar su reemplazo. No registrar cada corrección rutinaria como decisión nueva.
+
+### Backlog
+
+Identificador, descripción, estado y alcance conocido por tarea. Distinguir activo, pendiente de autorización, aplazado, futuro, cerrado y descartado. Consultar el backlog y el código antes de abrir una tarea; actualizarlo al cambiar el estado. No reabrir solicitudes implementadas o descartadas sin necesidad nueva. Registrar no autoriza implementar.
+
+## 7. Versiones comerciales
+
+Cada producto define su política en PROJECT.md. Distinguir, cuando apliquen, versión comercial, commit, etiqueta, compilación, paquete y versión documental. No incrementar automáticamente por commit, corrección, modificación documental o migración. VERSIONADO propone y justifica considerando cambios acumulados; el propietario autoriza. No renumerar retrospectivamente versiones publicadas.
+
+## 8. Handoffs y continuidad
+
+Incluir sólo alcance autorizado, referencias exactas, instrucciones, comprobaciones y condición de cierre. Identificar las fuentes consultadas conforme a la sección 1. Todo handoff termina con una instrucción de respuesta que usa el nombre exacto del chat y proyecto destinatarios. Ejemplo:
+
+> Responder al chat "Configuración del proyecto" en el proyecto "Gestión de Tizón App" en ChatGPT.
+
+Si el agente no puede comunicarse directamente, entregar el informe listo para trasladarlo. No confundir el nombre real del chat con su rol.
+
+## 9. Evidencia y cierre
+
+Distinguir verificación por lectura/diff, ejecución, aprobación visual, comprobación en producción y pendiente de verificación. No presentar una como equivalente a otra. Reutilizar evidencia válida conforme a [esfuerzo y validación proporcional](effort-validation.md). Cumplidas las condiciones de aceptación y controles obligatorios, finalizar sin buscar problemas adicionales.
