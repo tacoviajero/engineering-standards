@@ -9,7 +9,7 @@ Engineering Standards es un proyecto documental. Un único chat de ChatGPT gesti
 ## Políticas globales vigentes
 
 - [Esfuerzo y validación proporcional](policies/effort-validation.md): riesgo, comprobaciones, recursos y cierre.
-- [Gobernanza de proyectos](policies/project-governance.md): consulta obligatoria de fuentes, cuatro chats, autorizaciones, Git, documentación y continuidad.
+- [Gobernanza de proyectos](policies/project-governance.md): consulta obligatoria de fuentes, eficiencia del contexto, cuatro chats, autorizaciones, Git, documentación y continuidad.
 - [Interfaces y diseño responsive](policies/ui-responsive.md): referencias dimensionales y principios de interfaz.
 
 [Guía de configuración y reconciliación](docs/project-setup.md) y [mantenimiento de estándares](docs/policy-maintenance.md).
