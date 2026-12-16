@@ -14,6 +14,20 @@ Las decisiones explícitas del propietario prevalecen sobre instrucciones operat
 - Si una fuente obligatoria falta o no es accesible, identificarla y declarar la limitación. Aplicar las instrucciones locales disponibles sin inventar las ausentes; detener la intervención afectada cuando falte una regla, autorización o referencia necesaria. No afirmar cumplimiento de una política no consultada.
 - Los handoffs identifican la revisión de trabajo y las fuentes relevantes consultadas; basta una referencia breve. No convertir esta obligación en informes o auditorías repetitivos.
 
+### 1.1. Gestión y eficiencia del contexto
+
+GitHub conserva la memoria operativa y las fuentes de verdad del proyecto. Los agentes recuperan únicamente el contexto necesario para cumplir la tarea y las consultas obligatorias de esta política.
+
+- No releer documentos completos cuando baste una sección pertinente y la revisión vigente esté verificada.
+- No explorar repositorios enteros sin una necesidad concreta; priorizar rutas conocidas y búsquedas acotadas.
+- No reproducir en el chat documentación ya disponible en GitHub, salvo solicitud expresa o necesidad de revisión, evidencia o handoff.
+- No duplicar información entre documentos; mantener una fuente canónica y referencias, sin eliminar registros históricos ni instrucciones de respaldo obligatorias.
+- No utilizar conversaciones anteriores como fuente de verdad del proyecto; verificar sus antecedentes contra la documentación y el código vigentes.
+- No reinicializar chats innecesariamente; reutilizar el contexto pertinente y verificado.
+- Verificar la vigencia mediante referencias a commits cuando corresponda; consultar de nuevo las fuentes afectadas si cambia la revisión o existe incertidumbre.
+
+La eficiencia no dispensa consultas obligatorias, autorizaciones, validaciones ni controles de seguridad. Si no es posible verificar la vigencia o recuperar una sección suficiente, ampliar la consulta y declarar cualquier limitación material.
+
 ## 2. Organización de los chats
 
 Modelo estándar para los productos consumidores: cuatro chats operativos y un propietario humano. Los nombres reales del proyecto y de los chats se registran en las instrucciones locales. No se presupone acceso, memoria compartida ni comunicación automática entre ChatGPT y Codex.

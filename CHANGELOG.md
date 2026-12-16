@@ -2,6 +2,11 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.1.0
+
+- Amplía la gobernanza con reglas obligatorias de recuperación selectiva, reutilización de contexto verificado, documentación canónica y comprobación de vigencia, sin reducir las consultas ni validaciones obligatorias.
+- Conserva el modelo de trabajo y los cinco documentos de producto. Los cinco consumidores requieren revisar el impacto y registrar la adopción; no se requieren cambios funcionales.
+
 ## 1.0.0
 
 Primera versión numerada. Reúne las reglas previas de esfuerzo proporcional, validación, limpieza de recursos e incidencias con la ampliación de gobernanza del [PR #7](https://github.com/tacoviajero/engineering-standards/pull/7).
