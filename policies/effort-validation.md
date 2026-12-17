@@ -77,6 +77,23 @@ Aplicar [la política de interfaces y diseño responsive](ui-responsive.md) y lo
 - Utilizar operaciones ordinarias y directas de Git. No añadir auditorías, scripts de comprobación exhaustivos ni operaciones de bajo nivel cuando los comandos habituales sean suficientes. Si hay cambios ajenos, excluirlos sin descartarlos; informar de conflictos reales.
 - Respetar una instrucción de detener pruebas o limitar el alcance. Si un requisito obligatorio superior impide cerrar, informar del bloqueo sin ampliar unilateralmente el trabajo.
 
+### Ejecución programática y control del entorno
+
+Estas restricciones son obligatorias para todos los roles y proyectos que adopten Engineering Standards.
+
+- Priorizar herramientas programáticas, terminal, APIs y ejecución mediante código.
+- Ejecutar las comprobaciones automatizadas de navegador mediante Playwright en modo headless o herramientas equivalentes.
+- Reservar el navegador integrado y las sesiones gráficas aisladas para comprobaciones que realmente requieran interacción visual.
+- Utilizar capturas generadas programáticamente cuando sean suficientes para verificar el resultado visual.
+- Prohibir el control del escritorio, ratón, teclado o ventanas externas del sistema operativo sin autorización expresa y específica del propietario.
+- No interpretar la autorización de implementación, validación o despliegue como autorización para controlar el escritorio.
+- Preservar las aplicaciones, ventanas, sesiones y actividades del propietario durante toda la intervención.
+- Si las herramientas permitidas resultan insuficientes, reportar el bloqueo y detenerse. No recurrir automáticamente al control del escritorio ni a mecanismos alternativos no autorizados.
+
+El objetivo es evitar el consumo innecesario de tokens y recursos computacionales, preservar la disponibilidad del equipo del propietario y permitir la ejecución simultánea de tareas.
+
+Estas restricciones no eximen del cumplimiento de los controles obligatorios ni de los criterios de aceptación.
+
 ### Limpieza obligatoria de recursos temporales
 
 Toda prueba automatizada que cree recursos temporales debe **registrarlos y limpiarlos al finalizar, tanto si pasa como si falla, se interrumpe o lanza una excepción**. Esto incluye bases y esquemas de datos, tablas, archivos, directorios, procesos, contenedores, puertos reservados y servicios de prueba.
@@ -95,7 +112,7 @@ Las verificaciones obligatorias del repositorio o de CI deben respetarse. Si res
 
 La capacidad de corregir código y ampliar verificaciones depende del rol y alcance autorizado conforme a [gobernanza](project-governance.md).
 
-Si una comprobación falla, identificar la causa probable y su relación con los cambios. EJECUCIÓN reporta la discrepancia a GESTIÓN sin corregir ni ampliar unilateralmente las pruebas, salvo delegación expresa. GESTIÓN puede realizar una corrección focalizada dentro del alcance aprobado y prescribe únicamente las comprobaciones invalidadas. VERSIONADO y DESPLIEGUE no modifican funcionalidades.
+Si una comprobación falla, identificar la causa probable y su relación con los cambios. EJECUCIÓN reporta la discrepancia a GESTIÓN sin corregir ni ampliar unilateralmente las pruebas, salvo delegación expresa. GESTIÓN define una corrección focalizada dentro del alcance aprobado, encarga su implementación local a EJECUCIÓN y prescribe únicamente las comprobaciones invalidadas. VERSIONADO y DESPLIEGUE no modifican funcionalidades.
 
 Después de dos intentos fallidos de corregir el mismo problema, detenerse y presentar diagnóstico antes de continuar. Si aparece un problema ajeno, registrarlo y reportarlo sin solucionarlo automáticamente. Una refactorización amplia, dependencias importantes o cambios arquitectónicos fuera del alcance requieren autorización.
 

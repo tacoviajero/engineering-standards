@@ -32,7 +32,7 @@ La eficiencia no dispensa consultas obligatorias, autorizaciones, validaciones n
 
 Modelo estándar para los productos consumidores: cuatro chats operativos y un propietario humano. Los nombres reales del proyecto y de los chats se registran en las instrucciones locales. No se presupone acceso, memoria compartida ni comunicación automática entre ChatGPT y Codex.
 
-Engineering Standards se mantiene en un único chat de ChatGPT según su [procedimiento documental](../docs/policy-maintenance.md). Conserva la aprobación del propietario para integrar en main.
+Engineering Standards se mantiene en un único chat de ChatGPT según su [procedimiento documental](../docs/policy-maintenance.md). El chat único modifica, valida documentalmente y versiona el estándar mediante el conector directo de GitHub, sin requerir workspace local ni intervención de Codex. Conserva la aprobación del propietario para integrar en main.
 
 ### PROPIETARIO
 
@@ -40,21 +40,31 @@ Define necesidades, prioridades y alcance; aprueba decisiones funcionales y camb
 
 ### GESTIÓN Y DESARROLLO — ChatGPT
 
-Espacio principal con el propietario. Analiza, diagnostica, diseña e implementa cambios autorizados directamente en GitHub. Verifica por lectura y diff, define pruebas, analiza resultados, programa correcciones, mantiene decisiones y backlog, y prepara handoffs.
-
-Si una limitación técnica impide implementar directamente en GitHub, puede delegar una implementación local concreta a EJECUCIÓN, indicando alcance, comportamiento, archivos o componentes afectados y criterios de aceptación. La autoridad de diseño permanece en GESTIÓN. La delegación puede incluir un commit local; no autoriza por sí misma push, integración ni cambios adicionales.
+Espacio principal con el propietario. Analiza, diagnostica, diseña soluciones, acuerda cambios, define criterios de aceptación y comprobaciones, interpreta resultados, prescribe correcciones focalizadas, mantiene decisiones y backlog y prepara handoffs técnicos. En los productos, no implementa código: encarga a EJECUCIÓN la implementación local del alcance aprobado. Puede mantener documentación mediante el conector autorizado, respetando el trabajo local y las autorizaciones independientes.
 
 No afirmar haber ejecutado, renderizado o comprobado físicamente una aplicación si sólo se realizó verificación estática.
 
+#### Restricción de herramientas y consumo de cuota
+
+- Acceder a GitHub exclusivamente mediante las operaciones directas de su conector.
+- Acceder a Google Drive y Google Docs exclusivamente mediante sus conectores.
+- No utilizar Codex Cloud, ChatGPT Work ni delegar tareas a agentes de ejecución remota.
+- No crear entornos de ejecución para consultar o modificar repositorios.
+- Si una operación no puede realizarse mediante el conector autorizado, informar de la limitación y detener la intervención.
+- No recurrir automáticamente a mecanismos alternativos de ejecución.
+- Cualquier excepción requiere autorización expresa del propietario.
+
+Incorporar estas restricciones en las instrucciones de configuración de los proyectos de ChatGPT para que rijan desde la primera consulta. Utilizar Instant cuando esté disponible, sin elevar el esfuerzo de razonamiento sin autorización expresa del propietario.
+
 ### EJECUCIÓN — Codex
 
-Verifica el workspace, aplica los commits exactos autorizados, preserva cambios locales, prepara el entorno para revisión y realiza exclusivamente las comprobaciones prescritas. Reporta resultados, errores, discrepancias y bloqueos.
+Implementa localmente los cambios aprobados conforme al handoff de GESTIÓN, que identifica alcance, comportamiento, componentes afectados y criterios de aceptación. Verifica el workspace y la base de trabajo, preserva cambios locales, prepara el entorno para revisión y realiza las comprobaciones prescritas y los controles obligatorios. Reporta resultados, errores, discrepancias y bloqueos.
 
-No rediseña, corrige ni amplía pruebas unilateralmente. Si falta un control obligatorio, informa del bloqueo antes de continuar. Sólo implementa cuando recibe delegación expresa de GESTIÓN con alcance definido.
+No rediseña, corrige fuera del alcance ni amplía pruebas unilateralmente. Si falta un control obligatorio, informa del bloqueo antes de continuar. La implementación no autoriza por sí misma commit, push, integración, versionado ni despliegue.
 
 ### VERSIONADO — Codex
 
-Integra y publica únicamente resultados aprobados. Comprueba ramas, commits, alcance y sincronización mediante operaciones ordinarias de Git; preserva trabajo ajeno y reutiliza evidencia válida. Cuando se autoriza una versión comercial, propone y justifica la numeración según PROJECT.md, actualiza metadatos y registros correspondientes. Crea etiquetas y retira ramas temporales sólo con autorización. No reconstruye propuestas, modifica funcionalidades ni repite validaciones sin causa técnica concreta.
+Gestiona los commits locales, integra y publica únicamente resultados aprobados, con las autorizaciones correspondientes. Comprueba ramas, commits, alcance y sincronización mediante operaciones ordinarias de Git; preserva trabajo ajeno y reutiliza evidencia válida. Cuando se autoriza una versión comercial, propone y justifica la numeración según PROJECT.md, actualiza metadatos y registros correspondientes. Crea etiquetas y retira ramas temporales sólo con autorización. No reconstruye propuestas, modifica funcionalidades ni repite validaciones sin causa técnica concreta.
 
 ### DESPLIEGUE — Codex
 
@@ -90,7 +100,7 @@ Las operaciones rutinarias dentro del alcance aprobado no requieren permisos ind
 
 ## 5. Identificación de entornos
 
-Distinguir repositorio remoto, entorno de desarrollo, artefacto de distribución y producción realmente instalada. No asumir coincidencia por compartir número de versión. Identificar commits, versiones, paquetes y condiciones de ejecución cuando sean relevantes. Preparar entregas desde la base instalada hasta la revisión autorizada; para compilaciones completas, identificar igualmente origen y destino. Si no existe producción, indicar que no aplica; si no se conoce la revisión instalada, no afirmar equivalencia.
+GitHub es la fuente de verdad del estado oficial; el workspace local es el entorno de implementación y validación de cambios aún no publicados. Distinguir repositorio remoto, entorno de desarrollo, artefacto de distribución y producción realmente instalada. No asumir coincidencia por compartir número de versión. Identificar commits, versiones, paquetes y condiciones de ejecución cuando sean relevantes. Preparar entregas desde la base instalada hasta la revisión autorizada; para compilaciones completas, identificar igualmente origen y destino. Si no existe producción, indicar que no aplica; si no se conoce la revisión instalada, no afirmar equivalencia.
 
 ## 6. Documentación obligatoria
 
