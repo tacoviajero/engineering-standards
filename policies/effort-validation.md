@@ -142,7 +142,7 @@ No solicites autorización para cada operación rutinaria comprendida dentro del
 
 Informa cuando una decisión afecte materialmente al alcance, riesgo, costo o comportamiento solicitado.
 
-Al finalizar, comunica:
+Al finalizar, comunica lo siguiente. EJECUCIÓN, VERSIONADO y DESPLIEGUE lo incluyen en su único informe técnico dirigido a GESTIÓN Y DESARROLLO, conforme al [protocolo de comunicación y cierre](project-governance.md#91-protocolo-de-comunicación-y-cierre-de-agentes-operativos), sin duplicarlo ante el propietario:
 
 - Qué se modificó.
 - Qué se comprobó y con qué resultado.

@@ -2,6 +2,11 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.2.0
+
+- Incorpora el protocolo obligatorio de comunicación y cierre de EJECUCIÓN, VERSIONADO y DESPLIEGUE: informe técnico único a GESTIÓN Y DESARROLLO, estado breve al propietario y excepciones indispensables.
+- Reconcilia la política de esfuerzo y validación proporcional con el protocolo. Conserva la comunicación directa de GESTIÓN con el propietario y los controles obligatorios. Los cinco consumidores requieren revisión de instrucciones operativas y registro de adopción; no se requieren cambios funcionales.
+
 ## 1.1.0
 
 - Amplía la gobernanza con reglas obligatorias de recuperación selectiva, reutilización de contexto verificado, documentación canónica y comprobación de vigencia, sin reducir las consultas ni validaciones obligatorias.
