@@ -2,6 +2,11 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.2.1
+
+- Refuerza el cumplimiento de la política de esfuerzo y validación proporcional mediante una restricción explícita obligatoria en cada handoff de GESTIÓN Y DESARROLLO a los tres roles operativos. No modifica los criterios técnicos de validación ni los controles obligatorios.
+- Los cinco consumidores deben revisar el impacto y registrar la adopción; no se requieren cambios funcionales ni duplicar la política canónica.
+
 ## 1.2.0
 
 - Incorpora el protocolo obligatorio de comunicación y cierre de EJECUCIÓN, VERSIONADO y DESPLIEGUE: informe técnico único a GESTIÓN Y DESARROLLO, estado breve al propietario y excepciones indispensables.
