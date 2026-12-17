@@ -79,16 +79,20 @@ Aplicar [la política de interfaces y diseño responsive](ui-responsive.md) y lo
 
 ### Ejecución programática y control del entorno
 
-- Priorizar la ejecución mediante código, terminal, APIs y herramientas programáticas.
-- Ejecutar las pruebas de navegador en modo headless siempre que permita satisfacer los criterios de aceptación.
+Estas restricciones son obligatorias para todos los roles y proyectos que adopten Engineering Standards.
+
+- Priorizar herramientas programáticas, terminal, APIs y ejecución mediante código.
+- Ejecutar las comprobaciones automatizadas de navegador mediante Playwright en modo headless o herramientas equivalentes.
 - Reservar el navegador integrado y las sesiones gráficas aisladas para comprobaciones que realmente requieran interacción visual.
 - Utilizar capturas generadas programáticamente cuando sean suficientes para verificar el resultado visual.
-- Prohibir el control del escritorio, ratón y teclado del propietario sin su autorización expresa y específica.
+- Prohibir el control del escritorio, ratón, teclado o ventanas externas del sistema operativo sin autorización expresa y específica del propietario.
 - No interpretar la autorización de implementación, validación o despliegue como autorización para controlar el escritorio.
-- Ante un impedimento técnico, reportarlo en lugar de recurrir automáticamente al control del escritorio.
 - Preservar las aplicaciones, ventanas, sesiones y actividades del propietario durante toda la intervención.
+- Si las herramientas permitidas resultan insuficientes, reportar el bloqueo y detenerse. No recurrir automáticamente al control del escritorio ni a mecanismos alternativos no autorizados.
 
-La selección del mecanismo de ejecución debe minimizar el consumo de recursos y la interferencia con el entorno de trabajo, sin omitir controles obligatorios ni comprometer los criterios de aceptación.
+El objetivo es evitar el consumo innecesario de tokens y recursos computacionales, preservar la disponibilidad del equipo del propietario y permitir la ejecución simultánea de tareas.
+
+Estas restricciones no eximen del cumplimiento de los controles obligatorios ni de los criterios de aceptación.
 
 ### Limpieza obligatoria de recursos temporales
 
