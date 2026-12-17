@@ -129,3 +129,19 @@ Si el agente no puede comunicarse directamente, entregar el informe listo para t
 ## 9. Evidencia y cierre
 
 Distinguir verificación por lectura/diff, ejecución, aprobación visual, comprobación en producción y pendiente de verificación. No presentar una como equivalente a otra. Reutilizar evidencia válida conforme a [esfuerzo y validación proporcional](effort-validation.md). Cumplidas las condiciones de aceptación y controles obligatorios, finalizar sin buscar problemas adicionales.
+
+### 9.1. Protocolo de comunicación y cierre de agentes operativos
+
+Aplicable exclusivamente a EJECUCIÓN, VERSIONADO y DESPLIEGUE en Codex; no restringe la comunicación de GESTIÓN Y DESARROLLO en ChatGPT con el propietario.
+
+- Generar un único informe técnico de cierre dirigido a GESTIÓN Y DESARROLLO, listo para trasladarse al chat destinatario conforme a la sección 8.
+- No explicar separadamente al propietario las acciones realizadas, decisiones técnicas, resultados detallados ni recomendaciones contenidos en el informe.
+- No duplicar, resumir ni reinterpretar el informe mediante comunicaciones adicionales al propietario.
+- Limitar la comunicación directa de cierre con el propietario a uno de estos estados: **COMPLETADO.**, **FALLIDO — motivo breve.** o **BLOQUEADO — motivo breve.**
+- Solicitar intervención del propietario únicamente cuando sea indispensable para continuar, obtener una autorización obligatoria, comunicar un riesgo crítico o realizar una acción que corresponda exclusivamente al propietario.
+- No proponer tareas adicionales, ampliar el alcance ni iniciar conversaciones sobre los resultados. Registrar los hallazgos relevantes en el informe dirigido a GESTIÓN Y DESARROLLO.
+- Finalizar la intervención después de entregar el informe y comunicar el estado correspondiente.
+
+La interpretación de resultados, las decisiones técnicas y la explicación al propietario corresponden a GESTIÓN Y DESARROLLO, dentro de su autoridad y respetando las decisiones reservadas al propietario.
+
+Este protocolo no exime de comunicar riesgos, errores, limitaciones, fallos de limpieza ni controles obligatorios pendientes.
