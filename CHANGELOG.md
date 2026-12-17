@@ -2,6 +2,13 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.3.0
+
+- Asigna a EJECUCIÓN la implementación y validación local del código de los productos; GESTIÓN conserva el diseño, las decisiones, la documentación y los handoffs. VERSIONADO gestiona commits, integración y publicación autorizada. DESPLIEGUE conserva sus responsabilidades.
+- Establece restricciones obligatorias de ejecución programática, pruebas de navegador headless, protección del escritorio y detención ante bloqueos técnicos.
+- Restringe las herramientas de GESTIÓN a los conectores autorizados y mantiene Engineering Standards en su chat único mediante el conector directo de GitHub.
+- Conserva los cuatro roles, las autorizaciones independientes y la validación proporcional. Los cinco consumidores requieren revisar las instrucciones locales, actualizar las responsabilidades aplicables y registrar la adopción; no se requieren cambios funcionales.
+
 ## 1.2.1
 
 - Refuerza el cumplimiento de la política de esfuerzo y validación proporcional mediante una restricción explícita obligatoria en cada handoff de GESTIÓN Y DESARROLLO a los tres roles operativos. No modifica los criterios técnicos de validación ni los controles obligatorios.
