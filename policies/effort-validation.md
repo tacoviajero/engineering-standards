@@ -112,7 +112,7 @@ Las verificaciones obligatorias del repositorio o de CI deben respetarse. Si res
 
 La capacidad de corregir código y ampliar verificaciones depende del rol y alcance autorizado conforme a [gobernanza](project-governance.md).
 
-Si una comprobación falla, identificar la causa probable y su relación con los cambios. EJECUCIÓN reporta la discrepancia a GESTIÓN sin corregir ni ampliar unilateralmente las pruebas, salvo delegación expresa. GESTIÓN puede realizar una corrección focalizada dentro del alcance aprobado y prescribe únicamente las comprobaciones invalidadas. VERSIONADO y DESPLIEGUE no modifican funcionalidades.
+Si una comprobación falla, identificar la causa probable y su relación con los cambios. EJECUCIÓN reporta la discrepancia a GESTIÓN sin corregir ni ampliar unilateralmente las pruebas, salvo delegación expresa. GESTIÓN define una corrección focalizada dentro del alcance aprobado, encarga su implementación local a EJECUCIÓN y prescribe únicamente las comprobaciones invalidadas. VERSIONADO y DESPLIEGUE no modifican funcionalidades.
 
 Después de dos intentos fallidos de corregir el mismo problema, detenerse y presentar diagnóstico antes de continuar. Si aparece un problema ajeno, registrarlo y reportarlo sin solucionarlo automáticamente. Una refactorización amplia, dependencias importantes o cambios arquitectónicos fuera del alcance requieren autorización.
 
