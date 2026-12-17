@@ -126,6 +126,12 @@ Incluir sólo alcance autorizado, referencias exactas, instrucciones, comprobaci
 
 Si el agente no puede comunicarse directamente, entregar el informe listo para trasladarlo. No confundir el nombre real del chat con su rol.
 
+Todo handoff de GESTIÓN Y DESARROLLO dirigido a EJECUCIÓN, VERSIONADO o DESPLIEGUE debe incluir una sección de restricciones con la siguiente instrucción obligatoria, independientemente del alcance o nivel de riesgo de la tarea:
+
+> No repetir validaciones cuya evidencia siga vigente ni ejecutar validaciones funcionales sin justificación técnica. Respeta siempre la Política obligatoria de esfuerzo y validación proporcional.
+
+Esta restricción se aplica conforme a [esfuerzo y validación proporcional](effort-validation.md), sin omitir controles obligatorios.
+
 ## 9. Evidencia y cierre
 
 Distinguir verificación por lectura/diff, ejecución, aprobación visual, comprobación en producción y pendiente de verificación. No presentar una como equivalente a otra. Reutilizar evidencia válida conforme a [esfuerzo y validación proporcional](effort-validation.md). Cumplidas las condiciones de aceptación y controles obligatorios, finalizar sin buscar problemas adicionales.
