@@ -77,6 +77,19 @@ Aplicar [la política de interfaces y diseño responsive](ui-responsive.md) y lo
 - Utilizar operaciones ordinarias y directas de Git. No añadir auditorías, scripts de comprobación exhaustivos ni operaciones de bajo nivel cuando los comandos habituales sean suficientes. Si hay cambios ajenos, excluirlos sin descartarlos; informar de conflictos reales.
 - Respetar una instrucción de detener pruebas o limitar el alcance. Si un requisito obligatorio superior impide cerrar, informar del bloqueo sin ampliar unilateralmente el trabajo.
 
+### Ejecución programática y control del entorno
+
+- Priorizar la ejecución mediante código, terminal, APIs y herramientas programáticas.
+- Ejecutar las pruebas de navegador en modo headless siempre que permita satisfacer los criterios de aceptación.
+- Reservar el navegador integrado y las sesiones gráficas aisladas para comprobaciones que realmente requieran interacción visual.
+- Utilizar capturas generadas programáticamente cuando sean suficientes para verificar el resultado visual.
+- Prohibir el control del escritorio, ratón y teclado del propietario sin su autorización expresa y específica.
+- No interpretar la autorización de implementación, validación o despliegue como autorización para controlar el escritorio.
+- Ante un impedimento técnico, reportarlo en lugar de recurrir automáticamente al control del escritorio.
+- Preservar las aplicaciones, ventanas, sesiones y actividades del propietario durante toda la intervención.
+
+La selección del mecanismo de ejecución debe minimizar el consumo de recursos y la interferencia con el entorno de trabajo, sin omitir controles obligatorios ni comprometer los criterios de aceptación.
+
 ### Limpieza obligatoria de recursos temporales
 
 Toda prueba automatizada que cree recursos temporales debe **registrarlos y limpiarlos al finalizar, tanto si pasa como si falla, se interrumpe o lanza una excepción**. Esto incluye bases y esquemas de datos, tablas, archivos, directorios, procesos, contenedores, puertos reservados y servicios de prueba.
