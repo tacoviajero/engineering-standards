@@ -30,7 +30,7 @@ La eficiencia no dispensa consultas obligatorias, autorizaciones, validaciones n
 
 ### 1.2. Actualizaciones documentales y notificaciones
 
-La adopción de una versión del estándar es una tarea documental de GESTIÓN, seguida únicamente de la integración y sincronización autorizadas por VERSIONADO. No requiere intervenciones preliminares de EJECUCIÓN ni DESPLIEGUE, ni auditorías independientes de comprensión o adopción por cada agente.
+La adopción de una versión del estándar es una tarea de diseño documental de GESTIÓN, seguida de la materialización de la propuesta aprobada y de la integración y sincronización autorizadas por VERSIONADO. No requiere intervenciones preliminares de EJECUCIÓN ni DESPLIEGUE, ni auditorías independientes de comprensión o adopción por cada agente.
 
 Las notificaciones exclusivamente informativas no son handoffs operativos y no activan consultas, herramientas, comprobaciones ni informes técnicos. No es necesario notificar individualmente a los chats cuando las instrucciones vigentes ya están disponibles en las fuentes obligatorias. Los agentes aplican las políticas actualizadas al iniciar su siguiente tarea real, conforme a la sección 1.
 
@@ -48,7 +48,7 @@ Define necesidades, prioridades y alcance; aprueba decisiones funcionales y camb
 
 ### GESTIÓN Y DESARROLLO — ChatGPT
 
-Espacio principal con el propietario. Analiza, diagnostica, diseña soluciones, acuerda cambios, define criterios de aceptación y comprobaciones, interpreta resultados, prescribe correcciones focalizadas, mantiene decisiones y backlog y prepara handoffs técnicos. En los productos, no implementa código: encarga a EJECUCIÓN la implementación local del alcance aprobado. Puede mantener documentación mediante el conector autorizado, respetando el trabajo local y las autorizaciones independientes.
+Espacio principal con el propietario. Analiza, diagnostica, diseña soluciones, acuerda cambios, define criterios de aceptación y comprobaciones, interpreta resultados, prescribe correcciones focalizadas, mantiene decisiones y backlog y prepara handoffs técnicos. En los productos, no implementa código: encarga a EJECUCIÓN la implementación local del alcance aprobado. En los repositorios de productos, GESTIÓN utiliza el conector de GitHub exclusivamente para lectura. Diseña las modificaciones documentales, incluidas decisiones y backlog, y entrega un handoff a VERSIONADO para materializar las propuestas aprobadas. No crea ramas, commits, PR ni realiza escrituras o integraciones en dichos repositorios, incluso cuando el propietario aprueba la propuesta o su integración. La excepción permanente es el mantenimiento del propio repositorio Engineering Standards conforme a la sección 2; cualquier otra excepción requiere autorización expresa y específica del propietario.
 
 No afirmar haber ejecutado, renderizado o comprobado físicamente una aplicación si sólo se realizó verificación estática.
 
@@ -83,7 +83,7 @@ Identifica la revisión realmente instalada y el destino autorizado. Prepara y v
 | Intervención | Flujo habitual |
 | --- | --- |
 | Análisis o conceptualización | GESTIÓN |
-| Documentación interna | GESTIÓN → VERSIONADO |
+| Documentación interna | GESTIÓN (diseño) → VERSIONADO (materialización y publicación autorizadas) |
 | Cambio visual | GESTIÓN → EJECUCIÓN → aceptación visual → VERSIONADO |
 | Corrección funcional o nueva funcionalidad | GESTIÓN → EJECUCIÓN → VERSIONADO |
 | Entrega a producción | GESTIÓN → EJECUCIÓN → VERSIONADO → DESPLIEGUE |
