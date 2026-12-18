@@ -2,6 +2,12 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.3.2
+
+- Sustituye el envío de informes entre chats por un único informe breve en el chat operativo de origen, trasladado manualmente por el propietario. EJECUCIÓN, VERSIONADO y DESPLIEGUE no buscan otros chats ni utilizan herramientas de comunicación para el cierre.
+- Acota las publicaciones ordinarias a las operaciones Git necesarias y sus controles obligatorios. Conserva las autorizaciones, la validación proporcional, la comunicación de incidencias y la evidencia pertinente.
+- Los cinco consumidores aplican el protocolo en sus próximas tareas y corrigen instrucciones locales contradictorias en la siguiente actualización documental pertinente, sin repetir procesos de adopción. Sin cambios funcionales.
+
 ## 1.3.1
 
 - Aclara que la adopción documental corresponde a GESTIÓN y la integración y sincronización autorizadas a VERSIONADO. Elimina revisiones preliminares e informes individuales de adopción de los agentes operativos.
