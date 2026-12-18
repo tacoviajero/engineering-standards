@@ -2,6 +2,11 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.3.3
+
+- Restringe GESTIÓN de productos a lectura de GitHub y diseño documental. VERSIONADO materializa propuestas documentales aprobadas y realiza las operaciones de publicación e integración autorizadas. Conserva la excepción del repositorio Engineering Standards.
+- Los consumidores aplican la separación de responsabilidades en la siguiente tarea pertinente y reconcilian instrucciones contradictorias sin repetir adopciones. Sin cambios funcionales.
+
 ## 1.3.2
 
 - Sustituye el envío de informes entre chats por un único informe breve en el chat operativo de origen, trasladado manualmente por el propietario. EJECUCIÓN, VERSIONADO y DESPLIEGUE no buscan otros chats ni utilizan herramientas de comunicación para el cierre.
