@@ -28,6 +28,14 @@ GitHub conserva la memoria operativa y las fuentes de verdad del proyecto. Los a
 
 La eficiencia no dispensa consultas obligatorias, autorizaciones, validaciones ni controles de seguridad. Si no es posible verificar la vigencia o recuperar una sección suficiente, ampliar la consulta y declarar cualquier limitación material.
 
+### 1.2. Actualizaciones documentales y notificaciones
+
+La adopción de una versión del estándar es una tarea documental de GESTIÓN, seguida únicamente de la integración y sincronización autorizadas por VERSIONADO. No requiere intervenciones preliminares de EJECUCIÓN ni DESPLIEGUE, ni auditorías independientes de comprensión o adopción por cada agente.
+
+Las notificaciones exclusivamente informativas no son handoffs operativos y no activan consultas, herramientas, comprobaciones ni informes técnicos. No es necesario notificar individualmente a los chats cuando las instrucciones vigentes ya están disponibles en las fuentes obligatorias. Los agentes aplican las políticas actualizadas al iniciar su siguiente tarea real, conforme a la sección 1.
+
+VERSIONADO verifica la referencia autorizada, el alcance, la integración y la sincronización necesarias, preservando el trabajo local y reutilizando la evidencia documental de GESTIÓN. No repetir el análisis de adopción salvo discrepancia material o control obligatorio pendiente. Esta regla no dispensa las consultas pertinentes ni los controles obligatorios de una operación real.
+
 ## 2. Organización de los chats
 
 Modelo estándar para los productos consumidores: cuatro chats operativos y un propietario humano. Los nombres reales del proyecto y de los chats se registran en las instrucciones locales. No se presupone acceso, memoria compartida ni comunicación automática entre ChatGPT y Codex.

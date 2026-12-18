@@ -2,6 +2,12 @@
 
 Cada entrada corresponde al conjunto completo. Solo las versiones integradas en `main` son oficiales. Consultar la [política de versionado](docs/policy-maintenance.md).
 
+## 1.3.1
+
+- Aclara que la adopción documental corresponde a GESTIÓN y la integración y sincronización autorizadas a VERSIONADO. Elimina revisiones preliminares e informes individuales de adopción de los agentes operativos.
+- Las notificaciones informativas no activan consultas ni herramientas; los agentes aplican las instrucciones vigentes en su siguiente tarea real. Conserva las consultas pertinentes, autorizaciones y controles obligatorios.
+- Los cinco consumidores aplican el procedimiento simplificado en su siguiente actualización documental pertinente; no repetir adopciones ya realizadas ni abrir PR exclusivas si no hay contradicciones locales que corregir. Sin cambios funcionales.
+
 ## 1.3.0
 
 - Asigna a EJECUCIÓN la implementación y validación local del código de los productos; GESTIÓN conserva el diseño, las decisiones, la documentación y los handoffs. VERSIONADO gestiona commits, integración y publicación autorizada. DESPLIEGUE conserva sus responsabilidades.
