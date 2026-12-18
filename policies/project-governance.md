@@ -138,11 +138,7 @@ Cada producto define su política en PROJECT.md. Distinguir, cuando apliquen, ve
 
 ## 8. Handoffs y continuidad
 
-Incluir sólo alcance autorizado, referencias exactas, instrucciones, comprobaciones y condición de cierre. Identificar las fuentes consultadas conforme a la sección 1. Todo handoff termina con una instrucción de respuesta que usa el nombre exacto del chat y proyecto destinatarios. Ejemplo:
-
-> Responder al chat "Configuración del proyecto" en el proyecto "Gestión de Tizón App" en ChatGPT.
-
-Si el agente no puede comunicarse directamente, entregar el informe listo para trasladarlo. No confundir el nombre real del chat con su rol.
+Incluir sólo alcance autorizado, referencias exactas, instrucciones, comprobaciones y condición de cierre. Identificar las fuentes consultadas conforme a la sección 1. Todo handoff identifica el nombre exacto del chat y proyecto destinatarios de la tarea y termina con una instrucción de cierre en el propio chat operativo. El propietario traslada manualmente el informe a GESTIÓN Y DESARROLLO. No confundir el nombre real del chat con su rol.
 
 Todo handoff de GESTIÓN Y DESARROLLO dirigido a EJECUCIÓN, VERSIONADO o DESPLIEGUE debe incluir una sección de restricciones con la siguiente instrucción obligatoria, independientemente del alcance o nivel de riesgo de la tarea:
 
@@ -158,13 +154,12 @@ Distinguir verificación por lectura/diff, ejecución, aprobación visual, compr
 
 Aplicable exclusivamente a EJECUCIÓN, VERSIONADO y DESPLIEGUE en Codex; no restringe la comunicación de GESTIÓN Y DESARROLLO en ChatGPT con el propietario.
 
-- Generar un único informe técnico de cierre dirigido a GESTIÓN Y DESARROLLO, listo para trasladarse al chat destinatario conforme a la sección 8.
-- No explicar separadamente al propietario las acciones realizadas, decisiones técnicas, resultados detallados ni recomendaciones contenidos en el informe.
-- No duplicar, resumir ni reinterpretar el informe mediante comunicaciones adicionales al propietario.
-- Limitar la comunicación directa de cierre con el propietario a uno de estos estados: **COMPLETADO.**, **FALLIDO — motivo breve.** o **BLOQUEADO — motivo breve.**
+- Generar un único informe técnico breve en el mismo chat de Codex donde se ejecutó la tarea, listo para que el propietario lo traslade manualmente a GESTIÓN Y DESARROLLO.
+- Indicar el resultado (COMPLETADO, FALLIDO o BLOQUEADO), referencias pertinentes, comprobaciones realizadas, limitaciones e incidencias. En publicaciones ordinarias, VERSIONADO informa resultado, commit, sincronización e incidencias; limita su intervención a las operaciones Git necesarias y sus controles obligatorios, reutilizando contexto y evidencia vigentes.
+- No localizar otros chats, enviarles mensajes ni utilizar herramientas de comunicación para trasladar el informe. No duplicar el informe ni emitir un estado de cierre separado.
 - Solicitar intervención del propietario únicamente cuando sea indispensable para continuar, obtener una autorización obligatoria, comunicar un riesgo crítico o realizar una acción que corresponda exclusivamente al propietario.
-- No proponer tareas adicionales, ampliar el alcance ni iniciar conversaciones sobre los resultados. Registrar los hallazgos relevantes en el informe dirigido a GESTIÓN Y DESARROLLO.
-- Finalizar la intervención después de entregar el informe y comunicar el estado correspondiente.
+- No proponer tareas adicionales, ampliar el alcance ni iniciar conversaciones sobre los resultados. Registrar los hallazgos relevantes en el informe.
+- Finalizar inmediatamente después de presentar el informe, una vez satisfechos los controles obligatorios aplicables.
 
 La interpretación de resultados, las decisiones técnicas y la explicación al propietario corresponden a GESTIÓN Y DESARROLLO, dentro de su autoridad y respetando las decisiones reservadas al propietario.
 
